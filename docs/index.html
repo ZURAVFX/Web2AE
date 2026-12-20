@@ -1,207 +1,551 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web2AE | ZURA VFX</title>
-<meta name="description" content="Turn a live webpage into editable After Effects layers.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Web2AE | ZURA VFX">
-<meta property="og:description" content="Turn a live webpage into editable After Effects layers.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("reveal-ready");}</script>
-<style>
-:root{
-  --canvas:#ffffff; --ink:#111111; --muted:#686868;
-  --well:#e8e8e8; --well-deep:#dedede; --line:#d2d2d2; --blue:#5f6fff;
-  --page-pad:clamp(18px,3vw,48px); --max:1240px; --header:78px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;min-width:320px}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Inter Tight",Inter,Arial,sans-serif;font-size:16px;line-height:1.35;letter-spacing:0;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img,video{max-width:100%;display:block}
-figure{margin:0}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,strong{font-weight:600}
-::selection{background:var(--blue);color:#fff}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-.shell{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--page-pad)}
-
-.skip-link{position:fixed;top:12px;left:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;transform:translateY(-160%);transition:transform .18s}
-.skip-link:focus{transform:translateY(0)}
-
-.site-header{position:sticky;top:0;z-index:50;background:#fffffff2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--header);width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--page-pad)}
-.wordmark{font-weight:700;font-size:clamp(1.05rem,1.6vw,1.35rem);white-space:nowrap}
-.wordmark span{color:var(--blue)}
-.site-nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);font-size:.86rem}
-.site-nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .16s,border-color .16s}
-.site-nav a:hover{color:var(--blue);border-color:var(--blue)}
-
-.intro{padding:clamp(56px,7vw,110px) 0 clamp(40px,5vw,72px)}
-.kicker{color:var(--muted);text-transform:uppercase;font-size:.76rem}
-.intro h1{margin:18px 0 0;font-size:clamp(3rem,8vw,7.5rem);line-height:.84;max-width:16ch}
-.lede{margin-top:22px;max-width:60ch;color:#303030;font-size:clamp(1.02rem,1.5vw,1.3rem)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1px solid var(--line);background:var(--canvas);font:inherit;font-weight:600;transition:border-color .16s,background-color .16s,color .16s}
-.btn:hover{border-color:var(--blue);background:var(--well);color:var(--blue)}
-.btn--primary{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn--primary:hover{background:#000;border-color:#000;color:#fff}
-
-.media{margin-top:clamp(38px,5vw,64px)}
-.mask-frame{position:relative;border:1.25px solid var(--blue);background:var(--well-deep);aspect-ratio:16/9}
-.mask-frame img,.mask-frame video{width:100%;height:100%;object-fit:cover}
-.mask-point{position:absolute;z-index:2;width:7px;height:7px;border:1px solid var(--blue);background:var(--canvas);transform:translate(-50%,-50%)}
-.mask-point--tl{top:0;left:0}
-.mask-point--tr{top:0;left:100%}
-.mask-point--bl{top:100%;left:0}
-.mask-point--br{top:100%;left:100%}
-
-.band{border-top:1px solid var(--line);padding:clamp(46px,6vw,92px) 0}
-.band h2{font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1;max-width:24ch}
-.band .lede{margin-top:16px}
-
-.rows,.steps{list-style:none;margin:clamp(28px,3.6vw,48px) 0 0;padding:0;border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.35fr);gap:clamp(14px,2vw,32px);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
-.rows .n{color:var(--muted);font-size:.8rem}
-.rows .t{font-weight:600;font-size:clamp(1.05rem,1.7vw,1.5rem)}
-.rows .d{color:#444;font-size:.95rem}
-
-.steps{counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:clamp(14px,2vw,32px);padding:22px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s,decimal-leading-zero);color:var(--blue);font-weight:600;font-size:.9rem}
-.steps .t{font-weight:600;font-size:clamp(1.02rem,1.6vw,1.35rem)}
-.steps .d{color:#444;font-size:.95rem;margin-top:6px;max-width:62ch}
-
-.note{margin-top:clamp(30px,4vw,54px);border-left:2px solid var(--blue);padding:4px 0 4px 20px;max-width:70ch;color:#333}
-.note b{display:block;margin-bottom:6px}
-
-.site-footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,120px)}
-.site-footer__inner{width:min(100%,var(--max));margin-inline:auto;padding:clamp(34px,4vw,52px) var(--page-pad);display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-end}
-.site-footer__name{font-weight:600;color:var(--ink)}
-.site-footer p{color:var(--muted);font-size:.82rem;margin-top:5px}
-.site-footer nav{display:flex;flex-wrap:wrap;gap:24px;font-size:.85rem}
-.site-footer nav a:hover{color:var(--blue)}
-
-.reveal-ready [data-reveal]{transform:translateY(14px);transition:transform .7s cubic-bezier(.22,1,.36,1)}
-.reveal-ready [data-reveal].is-visible{transform:none}
-
-@media (max-width:820px){
-  :root{--header:62px}
-  .site-nav{gap:16px;font-size:.8rem}
-  .rows li{grid-template-columns:34px minmax(0,1fr);gap:8px 16px}
-  .rows .d{grid-column:2}
-  .steps li{grid-template-columns:34px minmax(0,1fr);gap:8px 16px}
-}
-@media (max-width:470px){
-  .site-nav a:not(:last-child){display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal-ready [data-reveal]{transform:none;transition:none}
-}
-</style>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="site-header__inner">
-    <a class="wordmark" href="https://zuravfx.com" aria-label="ZURA VFX, home">ZURA <span>VFX</span></a>
-    <nav class="site-nav" aria-label="Page navigation">
-      <a href="https://github.com/ZURAVFX/Web2AE">GitHub</a>
-      <a href="#install">Download</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <div class="shell">
-
-    <section class="intro">
-      <p class="kicker">Chrome / After Effects 2024+ / Windows</p>
-      <h1>Turn a live webpage into editable After Effects layers.</h1>
-      <p class="lede">Web2AE captures the page you are looking at and rebuilds the visible browser viewport inside After Effects using editable text, native shapes, separate images and sensible precomps.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk">Download Web2AE</a>
-        <a class="btn" href="https://github.com/ZURAVFX/Web2AE">View on GitHub</a>
-        <a class="btn" href="https://github.com/ZURAVFX/Web2AE/releases/download/v1.0.2/Web2AE-v1.0.2-AE-Companion-Windows.zip">AE Companion (Windows)</a>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web2AE | Editable web pages in After Effects | Zura</title>
+    <meta
+      name="description"
+      content="Capture a live webpage in Chrome and rebuild it as editable text, shapes and images in After Effects. Free for Windows."
+    />
+    <meta name="theme-color" content="#090a0c" />
+    <meta property="og:title" content="Web2AE | Zura" />
+    <meta
+      property="og:description"
+      content="Turn a live webpage into editable After Effects layers."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://zuravfx.github.io/Web2AE/" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="./assets/inter-tight-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./web2ae.css" />
+  </head>
+  <body>
+    <svg class="brand-filters" aria-hidden="true" width="0" height="0">
+      <filter id="zura-mark-alpha" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.2126 -.7152 -.0722 1 0"
+        />
+      </filter></svg
+    ><a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a
+          aria-label="Elliot McKenzie / Zura, home"
+          class="wordmark"
+          href="https://zuravfx.com/"
+          ><img
+            alt=""
+            class="zura-mark"
+            height="36"
+            src="./assets/zurasaur-logo.webp"
+            width="36"
+          /><span>Elliot McKenzie <b>/</b> Zura</span></a
+        ><button
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Open navigation"
+          class="menu-toggle"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-menu menu-toggle__open"
+            fill="none"
+            height="21"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+            width="21"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M4 5h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 19h16"></path></svg
+          ><svg
+            aria-hidden="true"
+            class="lucide lucide-x menu-toggle__close"
+            fill="none"
+            height="21"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+            width="21"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+        <nav aria-label="Primary navigation" class="site-nav" id="site-nav">
+          <a href="https://zuravfx.com/"
+            >Work<span aria-hidden="true" class="nav-path"
+              ><i></i><i></i></span></a
+          ><a href="https://zuravfx.com/about/"
+            >About<span aria-hidden="true" class="nav-path"
+              ><i></i><i></i></span></a
+          ><a
+            aria-current="location"
+            class="is-active"
+            href="https://zuravfx.com/products/"
+            >Tools + Downloads<span aria-hidden="true" class="nav-path"
+              ><i></i><i></i></span></a
+          ><a href="https://zuravfx.com/studio/"
+            >Studio (AI platform)<span aria-hidden="true" class="nav-path"
+              ><i></i><i></i></span></a
+          ><a href="https://zuravfx.com/contact/"
+            >Contact me<span aria-hidden="true" class="nav-path"
+              ><i></i><i></i></span
+          ></a>
+        </nav>
+        <div aria-label="Social links" class="social-nav">
+          <a
+            aria-label="Email Elliot"
+            data-label="Email"
+            href="mailto:emvfx@outlook.com"
+            ><svg
+              aria-hidden="true"
+              class="lucide lucide-mail"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+              width="18"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+              <rect height="16" rx="2" width="20" x="2" y="4"></rect></svg></a
+          ><a
+            aria-label="YouTube"
+            data-label="YouTube"
+            href="https://www.youtube.com/@zurasaur"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="18"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              ></path></svg></a
+          ><a
+            aria-label="Instagram"
+            data-label="Instagram"
+            href="https://www.instagram.com/emvfx/"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="18"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <path
+                d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"
+              ></path></svg></a
+          ><a
+            aria-label="Gumroad"
+            data-label="Gumroad"
+            href="https://zurasaur.gumroad.com/"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="18"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <path
+                d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0Zm-.007 5.12c4.48 0 5.995 3.025 6.064 4.744h-3.239c-.069-.962-.897-2.406-2.896-2.406-2.136 0-3.514 1.857-3.514 4.126 0 2.27 1.378 4.125 3.514 4.125 1.93 0 2.758-1.512 3.103-3.025h-3.103v-1.238h6.509v6.327h-2.855v-3.989c-.207 1.444-1.102 4.264-4.617 4.264-3.516 0-5.584-2.82-5.584-6.326 0-3.645 2.276-6.602 6.618-6.602z"
+              ></path></svg></a
+          ><a
+            aria-label="GitHub"
+            data-label="GitHub"
+            href="https://github.com/ZURAVFX"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="18"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path></svg
+          ></a>
+        </div>
       </div>
-    </section>
-
-    <section class="band">
-      <h2>Editable, not a screenshot.</h2>
-      <p class="lede">Wherever the browser viewport can be rebuilt safely, Web2AE produces editable After Effects content rather than a flat image.</p>
-      <ul class="rows" data-reveal>
-        <li><span class="n">01</span><span class="t">Editable text</span><span class="d">Reproduces browser typography as editable After Effects text where that can be done safely.</span></li>
-        <li><span class="n">02</span><span class="t">Native shapes</span><span class="d">Builds cards, buttons, fills and borders as native shape layers.</span></li>
-        <li><span class="n">03</span><span class="t">Images and precomps</span><span class="d">Places images, thumbnails and avatars separately, with rounded clipping and masks where possible.</span></li>
-      </ul>
-    </section>
-
-    <section class="band">
-      <h2>Send the page you are looking at.</h2>
-      <p class="lede">The capture is triggered by you, one page at a time.</p>
-      <ol class="steps" data-reveal>
-        <li><div><span class="t">Install both parts</span><p class="d">The Chrome extension from the Web Store, and the After Effects companion.</p></div></li>
-        <li><div><span class="t">Open the page and click Web2AE</span><p class="d">Leave the Web2AE panel open in After Effects while you capture.</p></div></li>
-        <li><div><span class="t">Send current page to AE</span><p class="d">Web2AE builds the composition in your open project.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="band" id="install">
-      <h2>Two-part install.</h2>
-      <p class="lede">The extension is the normal route, and the companion runs locally to do the After Effects work.</p>
-      <ol class="steps" data-reveal>
-        <li><div><span class="t">Install the extension</span><p class="d">Add Web2AE to Chrome from the Chrome Web Store.</p></div></li>
-        <li><div><span class="t">Install the After Effects companion</span><p class="d">Download the Windows ZIP, close After Effects, run Install Web2AE.bat, then restart After Effects.</p></div></li>
-        <li><div><span class="t">Open the panel</span><p class="d">Open Window, then Extensions, then Web2AE, and leave it open while capturing.</p></div></li>
-      </ol>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk">Download Web2AE</a>
-        <a class="btn" href="https://github.com/ZURAVFX/Web2AE/issues">Compatibility / bugs</a>
+    </header>
+    <main id="main">
+      <article class="page-shell interior-page tool-detail">
+        <header class="tool-intro">
+          <a class="tool-back" href="https://zuravfx.com/products/#catalogue"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5m7-7-7 7 7 7" />
+            </svg>
+            Tools + Downloads</a
+          >
+          <div class="tool-heading">
+            <div>
+              <p class="page-kicker">After Effects 2024+ · Windows · Free</p>
+              <h1>Web2AE</h1>
+            </div>
+            <div class="tool-summary">
+              <p>
+                Turn a live webpage into editable After Effects layers. Capture
+                the visible part of a Chrome tab, then animate the text, shapes
+                and images in your composition.
+              </p>
+              <div class="tool-actions">
+                <a
+                  class="tool-action tool-action--primary"
+                  href="https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk"
+                  >Add to Chrome
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M7 7h10v10" /></svg
+                ></a>
+                <a
+                  class="tool-action"
+                  href="https://github.com/ZURAVFX/Web2AE/releases/download/v1.0.2/Web2AE-v1.0.2-AE-Companion-Windows.zip"
+                  >AE Companion for Windows
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4" /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="tool-content">
+          <section class="tool-band" id="install">
+            <h2>Set up Web2AE</h2>
+            <div>
+              <ol>
+                <li>
+                  Install the
+                  <a
+                    href="https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk"
+                    >Chrome extension</a
+                  >
+                  and download the
+                  <a
+                    href="https://github.com/ZURAVFX/Web2AE/releases/download/v1.0.2/Web2AE-v1.0.2-AE-Companion-Windows.zip"
+                    >After Effects companion</a
+                  >. You need both parts.
+                </li>
+                <li>
+                  Close After Effects, extract the ZIP and run
+                  <strong>Install Web2AE.bat</strong>.
+                </li>
+                <li>
+                  Restart After Effects and open
+                  <strong>Window › Extensions › Web2AE</strong>. Keep the panel
+                  open while you capture.
+                </li>
+              </ol>
+              <p>
+                Using Firefox? Follow the
+                <a href="https://github.com/ZURAVFX/Web2AE#firefox"
+                  >temporary add-on instructions</a
+                >.
+              </p>
+            </div>
+          </section>
+          <section class="tool-band">
+            <h2>Capture a page</h2>
+            <div>
+              <p>
+                Scroll to the part you want to animate. Let the images and fonts
+                load, then click Web2AE in your browser and choose
+                <strong>Send Current Page to AE</strong>.
+              </p>
+              <p>
+                Web2AE builds a composition in your open project. If you’ve
+                switched off automatic builds, choose
+                <strong>Build Latest Capture</strong> in the panel.
+              </p>
+            </div>
+          </section>
+          <section class="tool-band">
+            <h2>What you can edit</h2>
+            <dl>
+              <div>
+                <dt>Text</dt>
+                <dd>
+                  Change the copy, restyle a heading or animate individual
+                  words. Install the page’s fonts locally for a closer match.
+                </dd>
+              </div>
+              <div>
+                <dt>Shapes</dt>
+                <dd>
+                  Common buttons, backgrounds and borders become native shape
+                  layers with editable fills and strokes.
+                </dd>
+              </div>
+              <div>
+                <dt>Images and precomps</dt>
+                <dd>
+                  Move images independently and animate related layers together.
+                  Complex browser effects can appear as image layers to preserve
+                  their appearance.
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <section class="tool-band">
+            <h2>Requirements and support</h2>
+            <div>
+              <p>
+                Web2AE runs on Windows 10 or 11 with After Effects 2024 or
+                later. Captures go directly to the companion on your computer.
+                You don’t need an account or a subscription.
+              </p>
+              <p>
+                Read the
+                <a
+                  href="https://github.com/ZURAVFX/Web2AE/blob/main/docs/PRIVACY.md"
+                  >privacy policy</a
+                >
+                or check the
+                <a
+                  href="https://github.com/ZURAVFX/Web2AE/blob/main/docs/TROUBLESHOOTING.md"
+                  >troubleshooting guide</a
+                >.
+              </p>
+              <div class="tool-actions">
+                <a
+                  class="tool-action tool-action--primary"
+                  href="https://github.com/ZURAVFX/Web2AE"
+                  >View on GitHub
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M7 7h10v10" /></svg></a
+                ><a
+                  class="tool-action"
+                  href="https://github.com/ZURAVFX/Web2AE/issues"
+                  >Report an issue
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M7 7h10v10" /></svg
+                ></a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div>
+        <p class="site-footer__name">Elliot McKenzie / Zura</p>
+        <p class="site-footer__role">
+          Motion designer, VFX artist &amp; production technologist
+        </p>
+        <div aria-label="Social links" class="social-nav site-footer__socials">
+          <a
+            aria-label="Email Elliot"
+            data-label="Email"
+            href="mailto:emvfx@outlook.com"
+            ><svg
+              aria-hidden="true"
+              class="lucide lucide-mail"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+              <rect height="16" rx="2" width="20" x="2" y="4"></rect></svg></a
+          ><a
+            aria-label="YouTube"
+            data-label="YouTube"
+            href="https://www.youtube.com/@zurasaur"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="17"
+              viewBox="0 0 24 24"
+              width="17"
+            >
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              ></path></svg></a
+          ><a
+            aria-label="Instagram"
+            data-label="Instagram"
+            href="https://www.instagram.com/emvfx/"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="17"
+              viewBox="0 0 24 24"
+              width="17"
+            >
+              <path
+                d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"
+              ></path></svg></a
+          ><a
+            aria-label="Gumroad"
+            data-label="Gumroad"
+            href="https://zurasaur.gumroad.com/"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="17"
+              viewBox="0 0 24 24"
+              width="17"
+            >
+              <path
+                d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0Zm-.007 5.12c4.48 0 5.995 3.025 6.064 4.744h-3.239c-.069-.962-.897-2.406-2.896-2.406-2.136 0-3.514 1.857-3.514 4.126 0 2.27 1.378 4.125 3.514 4.125 1.93 0 2.758-1.512 3.103-3.025h-3.103v-1.238h6.509v6.327h-2.855v-3.989c-.207 1.444-1.102 4.264-4.617 4.264-3.516 0-5.584-2.82-5.584-6.326 0-3.645 2.276-6.602 6.618-6.602z"
+              ></path></svg></a
+          ><a
+            aria-label="GitHub"
+            data-label="GitHub"
+            href="https://github.com/ZURAVFX"
+            rel="noreferrer"
+            target="_blank"
+            ><svg
+              aria-hidden="true"
+              class="brand-icon"
+              fill="currentColor"
+              focusable="false"
+              height="17"
+              viewBox="0 0 24 24"
+              width="17"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path></svg
+          ></a>
+        </div>
       </div>
-      <div class="note">
-        <b>Privacy and requirements</b>
-        Web2AE processes a page only when you press Send Current Page to AE, and capture data goes only to the companion running on your own computer. There is no cloud processing, analytics account or subscription. Requires Windows 10 or 11, After Effects 2024 or newer, and Chrome or Firefox.
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <div>
-      <p class="site-footer__name">Elliot McKenzie / Zura</p>
-      <p>Motion designer, VFX artist &amp; production technologist</p>
-    </div>
-    <nav aria-label="Footer navigation">
-      <a href="https://zuravfx.com/work/">Work</a>
-      <a href="https://zuravfx.com/about/">About</a>
-      <a href="https://zuravfx.com/products/">Tools + Downloads</a>
-      <a href="https://zuravfx.com/contact/">Contact me</a>
-    </nav>
-    <p>© 2026</p>
-  </div>
-</footer>
-
-<script>
-  if (document.documentElement.classList.contains("reveal-ready")) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+      <nav aria-label="Footer navigation">
+        <a href="https://zuravfx.com/">Work</a
+        ><a href="https://zuravfx.com/about/">About</a
+        ><a href="https://zuravfx.com/products/">Tools + Downloads</a
+        ><a href="https://zuravfx.com/studio/">Zura Studio</a
+        ><a href="https://zuravfx.com/contact/">Contact me</a>
+      </nav>
+      <p class="site-footer__year">© 2026</p>
+    </footer>
+    <script>
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.getElementById("site-nav");
+      function menu(open) {
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+          "aria-label",
+          open ? "Close navigation" : "Open navigation",
+        );
+        nav.classList.toggle("is-open", open);
+        document.body.classList.toggle("menu-open", open);
+      }
+      toggle.addEventListener("click", () =>
+        menu(!nav.classList.contains("is-open")),
+      );
+      nav.addEventListener("click", () => menu(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList.contains("is-open")) {
+          menu(false);
+          toggle.focus();
         }
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
-    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
-  }
-</script>
-</body>
+      matchMedia("(max-width:760px)").addEventListener("change", () =>
+        menu(false),
+      );
+    </script>
+  </body>
 </html>
