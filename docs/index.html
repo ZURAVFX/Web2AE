@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Web2AE | Editable web pages in After Effects | Zura</title>
+    <title>Web2AE by Zura | Web to After Effects</title>
     <meta
       name="description"
       content="Capture a live webpage in Chrome and rebuild it as editable text, shapes and images in After Effects. Free for Windows."
@@ -205,220 +205,148 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <article class="page-shell interior-page tool-detail">
-        <header class="tool-intro">
-          <a class="tool-back" href="https://zuravfx.com/products/#catalogue"
-            ><svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+    <main id="main" class="page-shell">
+      <section class="intro" aria-label="Web2AE">
+        <div class="pitch">
+          <h1>Web2AE</h1>
+          <p class="by">
+            By
+            <a href="https://zuravfx.com/about/"
+              >Elliot McKenzie <b>/</b> Zura</a
             >
-              <path d="M19 12H5m7-7-7 7 7 7" />
-            </svg>
-            Tools + Downloads</a
-          >
-          <div class="tool-heading">
-            <div>
-              <p class="page-kicker">
-                v1.4.0 · After Effects 2024+ · Windows · Free
-              </p>
-              <h1>Web2AE</h1>
-            </div>
-            <div class="tool-summary">
-              <p>
-                Turn a live webpage into editable After Effects layers. Capture
-                the visible part of a Chrome tab, then animate the text, shapes
-                and images in your composition.
-              </p>
-              <div class="tool-actions">
-                <a
-                  class="tool-action tool-action--primary"
-                  href="https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk"
-                  >Add to Chrome
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7M7 7h10v10" /></svg
-                ></a>
-                <a
-                  class="tool-action"
-                  href="https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.0/Web2AE-v1.4.0-AE-Companion-Windows.zip"
-                  >AE Companion for Windows
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4" /></svg
-                ></a>
-              </div>
-            </div>
+          </p>
+          <p class="summary">
+            Bring a webpage into After Effects. Change the copy, move an image
+            or animate a button without rebuilding the page by hand.
+          </p>
+          <div class="actions">
+            <a
+              class="action install"
+              href="https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk"
+              >Add to Chrome <span aria-hidden="true">↗</span></a
+            >
+            <a
+              class="action"
+              href="https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.1/Web2AE-v1.4.1-AE-Companion-Windows.zip"
+              >Download AE companion <span aria-hidden="true">↓</span></a
+            >
           </div>
-        </header>
-        <div class="tool-content">
-          <section class="tool-band" id="install">
-            <h2>Set up Web2AE</h2>
-            <div>
-              <ol>
-                <li>
-                  Install the
-                  <a
-                    href="https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk"
-                    >Chrome extension</a
-                  >
-                  and download the
-                  <a
-                    href="https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.0/Web2AE-v1.4.0-AE-Companion-Windows.zip"
-                    >After Effects companion</a
-                  >. You need both parts. If you are upgrading, update the
-                  companion first.
-                </li>
-                <li>
-                  Close After Effects, extract the ZIP and run
-                  <strong>Install Web2AE.bat</strong>.
-                </li>
-                <li>
-                  Restart After Effects and open
-                  <strong>Window › Extensions › Web2AE</strong>. Keep the panel
-                  open while you capture.
-                </li>
-              </ol>
-              <p>
-                If Chrome still offers an older version,
-                <a
-                  href="https://github.com/ZURAVFX/Web2AE#manual-chrome-install"
-                  >install 1.4.0 manually</a
-                >. Using Firefox? Follow the
-                <a href="https://github.com/ZURAVFX/Web2AE#firefox"
-                  >temporary add-on instructions</a
-                >.
-              </p>
-            </div>
-          </section>
-          <section class="tool-band">
-            <h2>Capture a page</h2>
-            <div>
-              <p>
-                Dismiss any pop-ups and scroll to the part you want to animate.
-                Let the images and fonts load, then click Web2AE in your browser
-                and choose
-                <strong>Send Current Page to AE</strong>.
-              </p>
-              <p>
-                Web2AE builds a composition in your open project. If you’ve
-                switched off automatic builds, choose
-                <strong>Build Latest Capture</strong> in the panel.
-              </p>
-            </div>
-          </section>
-          <section class="tool-band">
-            <h2>What you can edit</h2>
-            <dl>
-              <div>
-                <dt>Text</dt>
-                <dd>
-                  Change the copy, restyle a heading or animate individual
-                  words. Use editable substitutes for missing fonts or keep the
-                  original appearance with hidden editable copies.
-                </dd>
-              </div>
-              <div>
-                <dt>Shapes</dt>
-                <dd>
-                  Common buttons, backgrounds and borders become native shape
-                  layers with editable fills and strokes.
-                </dd>
-              </div>
-              <div>
-                <dt>Images and precomps</dt>
-                <dd>
-                  Move images independently and animate related layers together.
-                  Complex browser effects can appear as image layers to preserve
-                  their appearance.
-                </dd>
-              </div>
-            </dl>
-          </section>
-          <section class="tool-band">
-            <h2>Requirements and support</h2>
-            <div>
-              <p>
-                Web2AE runs on Windows 10 or 11 with After Effects 2024 or
-                later. Captures go directly to the companion on your computer.
-                You don’t need an account or a subscription.
-              </p>
-              <p>
-                Read the
-                <a
-                  href="https://github.com/ZURAVFX/Web2AE/blob/main/docs/PRIVACY.md"
-                  >privacy policy</a
-                >
-                or check the
-                <a
-                  href="https://github.com/ZURAVFX/Web2AE/blob/main/docs/TROUBLESHOOTING.md"
-                  >troubleshooting guide</a
-                >.
-              </p>
-              <div class="tool-actions">
-                <a
-                  class="tool-action tool-action--primary"
-                  href="https://github.com/ZURAVFX/Web2AE"
-                  >View on GitHub
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7M7 7h10v10" /></svg></a
-                ><a
-                  class="tool-action"
-                  href="https://github.com/ZURAVFX/Web2AE/issues"
-                  >Report an issue
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7M7 7h10v10" /></svg
-                ></a>
-              </div>
-            </div>
-          </section>
+          <p class="requirements">
+            Both parts are free. Windows 10 or 11 · After Effects 2024+
+          </p>
         </div>
-      </article>
+        <figure>
+          <div class="stage" id="stage">
+            <div
+              class="move"
+              id="move"
+              role="group"
+              aria-label="Tatcha image layer. Drag or use arrow keys to move."
+              tabindex="0"
+            >
+              <img
+                src="./assets/tatcha-capture.png"
+                alt="Tatcha cream jar in a splash of water, captured from Elliot’s portfolio"
+                width="589"
+                height="330"
+                draggable="false"
+              />
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <input
+              id="headline"
+              aria-label="Edit the example headline"
+              value="Work in motion."
+              maxlength="34"
+              spellcheck="false"
+            />
+            <a class="source" href="https://zuravfx.com/work/tatcha/"
+              >Tatcha ↗</a
+            >
+          </div>
+          <figcaption>
+            <span>Try the layers. Drag the image or edit the title.</span
+            ><button type="button" id="reset">Reset</button>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="guide" id="install">
+        <h2>First capture</h2>
+        <div>
+          <ol>
+            <li>
+              Install the Chrome extension. Close After Effects, extract the
+              companion ZIP and run <strong>Install Web2AE.bat</strong>.
+            </li>
+            <li>
+              Reopen After Effects. Go to
+              <strong>Window › Extensions › Web2AE</strong> and leave the panel
+              open.
+            </li>
+            <li>
+              In Chrome, scroll to the part of the page you want. Click Web2AE,
+              then <strong>Send Current Page to AE</strong>.
+            </li>
+          </ol>
+          <p>
+            Updating? Install the companion first.
+            <a href="https://github.com/ZURAVFX/Web2AE#manual-chrome-install"
+              >Manual Chrome install</a
+            >
+            ·
+            <a href="https://github.com/ZURAVFX/Web2AE#firefox"
+              >Firefox add-on</a
+            >
+          </p>
+        </div>
+      </section>
+      <section class="guide notes">
+        <h2>Inside the comp</h2>
+        <div>
+          <p>
+            You’ll get separate text, shape and image layers. Related elements
+            sit together in precomps. For the example above, I captured the
+            artwork from <a href="https://zuravfx.com/">my portfolio</a> and
+            paired it with an editable title.
+          </p>
+          <p>
+            Missing a font? Choose a substitute or keep the browser’s appearance
+            with an editable copy underneath. Videos come through as stills.
+            Captures stay on your computer.
+          </p>
+          <p class="support">
+            <a
+              href="https://github.com/ZURAVFX/Web2AE/blob/main/docs/TROUBLESHOOTING.md"
+              >Troubleshooting</a
+            >
+            ·
+            <a href="https://github.com/ZURAVFX/Web2AE/issues">Report a bug</a>
+            ·
+            <a
+              href="https://github.com/ZURAVFX/Web2AE/blob/main/docs/PRIVACY.md"
+              >Privacy</a
+            >
+            ·
+            <a href="https://github.com/ZURAVFX/Web2AE/releases/tag/v1.4.1"
+              >v1.4.1 on GitHub</a
+            >
+          </p>
+        </div>
+      </section>
+      <section class="guide creator">
+        <h2>More from Zura</h2>
+        <div>
+          <p>
+            I’m Elliot, a motion designer and VFX artist. You can find my
+            breakdowns on YouTube and my latest work on Instagram.
+          </p>
+          <div class="links">
+            <a href="https://www.youtube.com/@zurasaur">YouTube ↗</a
+            ><a href="https://www.instagram.com/emvfx/">Instagram ↗</a
+            ><a href="https://zuravfx.com/products/">More tools ↗</a>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <div>
@@ -555,6 +483,66 @@
       matchMedia("(max-width:760px)").addEventListener("change", () =>
         menu(false),
       );
+      const move = document.getElementById("move"),
+        stage = document.getElementById("stage"),
+        title = document.getElementById("headline");
+      let x = 0,
+        y = 0,
+        drag;
+      function position(dx, dy) {
+        const limit = (value, min, max) => Math.min(max, Math.max(min, value));
+        x = limit(
+          dx,
+          6 - move.offsetLeft,
+          stage.clientWidth - move.offsetLeft - move.offsetWidth - 6,
+        );
+        y = limit(
+          dy,
+          6 - move.offsetTop,
+          title.offsetTop - move.offsetHeight - move.offsetTop - 9,
+        );
+        move.style.setProperty("--dx", x + "px");
+        move.style.setProperty("--dy", y + "px");
+      }
+      move.onpointerdown = (e) => {
+        if (e.button !== 0 || !e.isPrimary) return;
+        drag = { id: e.pointerId, x: e.clientX - x, y: e.clientY - y };
+        move.setPointerCapture(e.pointerId);
+      };
+      move.onpointermove = (e) => {
+        if (drag && e.pointerId === drag.id)
+          position(e.clientX - drag.x, e.clientY - drag.y);
+      };
+      move.onlostpointercapture = () => (drag = null);
+      move.onkeydown = (e) => {
+        const dir = {
+          ArrowLeft: [-1, 0],
+          ArrowRight: [1, 0],
+          ArrowUp: [0, -1],
+          ArrowDown: [0, 1],
+        }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        const step = e.shiftKey ? 20 : 5;
+        position(x + dir[0] * step, y + dir[1] * step);
+      };
+      function fitText() {
+        title.style.fontSize = "";
+        let size = parseFloat(getComputedStyle(title).fontSize);
+        while (title.scrollWidth > title.clientWidth + 1 && size > 12) {
+          title.style.fontSize = --size + "px";
+        }
+      }
+      title.addEventListener("input", fitText);
+      window.addEventListener("resize", () => {
+        fitText();
+        position(x, y);
+      });
+      document.getElementById("reset").onclick = () => {
+        title.value = title.defaultValue;
+        fitText();
+        position(0, 0);
+      };
     </script>
   </body>
 </html>

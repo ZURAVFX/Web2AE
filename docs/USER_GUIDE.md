@@ -1,8 +1,8 @@
-# Web2AE 1.4.0 user guide
+# Web2AE 1.4.1 user guide
 
 ## Set up
 
-[Download the Windows companion](https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.0/Web2AE-v1.4.0-AE-Companion-Windows.zip). Close After Effects, extract the ZIP and run **Install Web2AE.bat**. If prompted, read the notice about enabling unsigned CEP panels. Restart After Effects and open **Window › Extensions › Web2AE**.
+[Download the Windows companion](https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.1/Web2AE-v1.4.1-AE-Companion-Windows.zip). Close After Effects, extract the ZIP and run **Install Web2AE.bat**. If prompted, read the notice about enabling unsigned CEP panels. Restart After Effects and open **Window › Extensions › Web2AE**.
 
 Install the [Chrome extension](https://chromewebstore.google.com/detail/web2ae-%E2%80%94-live-web-to-afte/apfelhnjcinfnjmddlfnikepkddpdllk) or see the [manual Chrome](../README.md#manual-chrome-install) and [Firefox](../README.md#firefox) options. Update the companion before the extension.
 

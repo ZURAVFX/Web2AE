@@ -2,7 +2,7 @@
 
 ## The extension cannot connect
 
-Install the [1.4.0 Windows companion](https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.0/Web2AE-v1.4.0-AE-Companion-Windows.zip) and restart After Effects. Open **Window › Extensions › Web2AE**. Keep just one Web2AE panel running. The 1.4.0 browser extension needs an updated companion. Use **Restart Bridge** if another instance was holding port 17321.
+Install the [1.4.1 Windows companion](https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.1/Web2AE-v1.4.1-AE-Companion-Windows.zip) and restart After Effects. Open **Window › Extensions › Web2AE**. Keep just one Web2AE panel running. The 1.4.1 browser extension needs an updated companion. Use **Restart Bridge** if another instance was holding port 17321.
 
 ## YouTube shows a dialogue
 

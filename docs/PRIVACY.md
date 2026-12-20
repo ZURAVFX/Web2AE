@@ -1,6 +1,6 @@
 # Web2AE privacy policy
 
-Updated 20 December 2026 for Web2AE 1.4.0.
+Updated 20 December 2026 for Web2AE 1.4.1.
 
 Web2AE is a local browser and After Effects tool by Elliot McKenzie / Zura.
 
@@ -16,13 +16,15 @@ Web2AE transfers the capture to the After Effects companion on your computer at 
 
 The extension does not retain a browsing history. The companion keeps the latest capture in memory and saves local project assets in `%LOCALAPPDATA%\Web2AE\Captures` when you build. Assets can include the screenshot, text, page title, scene data and image crops. They remain until you remove them. Use **Working Files** to locate the folder. Deleting linked images can break projects. Collect your project files first.
 
+Links to Zura’s website, YouTube and Instagram open only when you choose them. Web2AE does not send your capture to those sites.
+
 ## Permissions
 
 - **activeTab** gives temporary access to the selected page when you invoke the extension.
 - **scripting** runs the packaged collector in that tab.
 - **Localhost** allows the extension to check the companion and send captures over the loopback connection.
 
-Version 1.4.0 no longer requests the optional Chrome debugger permission used by previous versions.
+Web2AE 1.4 and later no longer request the optional Chrome debugger permission used by previous versions.
 
 ## Contact
 
