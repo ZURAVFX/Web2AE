@@ -1,29 +1,23 @@
-# Web2AE Troubleshooting
+# Web2AE troubleshooting
 
-## Chrome extension says the After Effects companion is not available
-Open After Effects, then open **Window → Extensions → Web2AE**. Leave the Web2AE panel open while you capture.
+## The extension cannot connect
 
-If that still does not work, restart After Effects and try again.
+Install the [1.4.0 Windows companion](https://github.com/ZURAVFX/Web2AE/releases/download/v1.4.0/Web2AE-v1.4.0-AE-Companion-Windows.zip) and restart After Effects. Open **Window › Extensions › Web2AE**. Keep just one Web2AE panel running. The 1.4.0 browser extension needs an updated companion. Use **Restart Bridge** if another instance was holding port 17321.
 
-## The page captured zero or very few elements
-- Reload the webpage.
-- Wait for lazy-loaded images to finish loading.
-- Make sure the page is a normal website rather than a browser-internal page such as `chrome://`.
-- Try the capture again.
+## YouTube shows a dialogue
 
-## Fonts do not match exactly
-Web2AE uses the font information reported by the browser. Install the same font locally in Windows/Adobe if you want editable text to match more closely.
+Web2AE captures what is visible. Resolve or dismiss the dialogue in your browser, then wait for the page to finish loading and send it again. Videos are still frames.
 
-## A complex visual is raster instead of editable
-That is expected when After Effects cannot faithfully recreate a browser-only visual effect. Web2AE prefers a pixel-accurate element rather than an incorrect editable reconstruction.
+## The page looks different
 
-## Need help?
-Open an issue at:
-https://github.com/ZURAVFX/Web2AE/issues
+Check that the correct fonts are installed. Disable **Show substitute fonts** to keep browser text crops where a font is missing. For complex graphics, Web2AE may use image crops containing the original background. Check the Activity log for skipped layers. Try a smaller window if you hit the layer or transfer limit.
 
-Include:
-- Chrome version
-- After Effects version
-- Web2AE Activity log
-- Screenshot of the source viewport
-- Screenshot of the resulting AE composition
+## A build failed
+
+Check the project for an incomplete import before retrying. Check free disk space and confirm the duration and frame rate are valid. If a project reports missing footage, open **Working Files** and check that the linked assets still exist.
+
+## Restore the previous panel
+
+Close After Effects. Run **Uninstall Web2AE.bat**, then copy the desired panel backup from `%LOCALAPPDATA%\Web2AE\Panel Backups` to `%APPDATA%\Adobe\CEP\extensions\Web2AE`. Use a matching browser build from [earlier releases](https://github.com/ZURAVFX/Web2AE/releases).
+
+[Report a problem](https://github.com/ZURAVFX/Web2AE/issues) with your browser and AE versions. Remove private information from screenshots and logs before sharing.
